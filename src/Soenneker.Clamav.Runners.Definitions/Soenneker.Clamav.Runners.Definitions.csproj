@@ -25,8 +25,8 @@
     <ItemGroup>
         <PackageReference Include="Soenneker.Extensions.LoggerConfiguration" Version="11.0.1485" />
         <PackageReference Include="Microsoft.Extensions.Hosting" Version="11.0.0" />
-        <PackageReference Include="Soenneker.Clamav.Freshclam.Util" Version="11.0.137" />
-        <PackageReference Include="Soenneker.Managers.Runners" Version="11.0.2780" />
+        <PackageReference Include="Soenneker.Clamav.Freshclam.Util" Version="11.0.138" />
+        <PackageReference Include="Soenneker.Managers.Runners" Version="11.0.2781" />
     </ItemGroup>
     <ItemGroup>
     </ItemGroup>
