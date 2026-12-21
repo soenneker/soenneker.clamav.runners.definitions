@@ -39,9 +39,11 @@ public sealed class FileOperationsUtil : IFileOperationsUtil
         string databaseDirectory = Path.Combine(tempDirectory, Constants.DatabaseDirectory);
         await _directoryUtil.Create(databaseDirectory, log: false, cancellationToken).NoSync();
 
-        _logger.LogInformation("Downloading current ClamAV definitions into {DatabaseDirectory}", databaseDirectory);
+        if (_logger.IsEnabled(LogLevel.Information))
+            _logger.LogInformation("Downloading current ClamAV definitions into {DatabaseDirectory}", databaseDirectory);
         IReadOnlyList<string> output = await _freshclamUtil.Update(databaseDirectory, cancellationToken: cancellationToken).NoSync();
-        _logger.LogInformation("FreshClam completed with {OutputLineCount} output lines", output.Count);
+        if (_logger.IsEnabled(LogLevel.Information))
+            _logger.LogInformation("FreshClam completed with {OutputLineCount} output lines", output.Count);
 
         string runtimeIdentifier = OperatingSystem.IsWindows() ? "win-x64" : "linux-x64";
         string copyingPath = await _resourcesPathUtil.GetResourceFilePath(Path.Combine(runtimeIdentifier, "freshclam", "COPYING.txt"), cancellationToken)
